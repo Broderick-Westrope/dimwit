@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <g transform="rotate(14 600 400)">
-    <path d="M600 104 L736 400 H464 Z" fill="#fbf7ee"/>
-    <path d="M484 356 H716 L736 400 H464 Z" fill="#e0483e"/>
-    <path d="M582 236 H600 A42 42 0 0 1 600 320 H582 Z" fill="none" stroke="#e0483e" stroke-width="16" stroke-linejoin="round"/>
+  <g transform="rotate(12 640 352)">
+    <path d="M640 70 L790 352 H490 Z" fill="#fbf7ee"/>
+    <path d="M512 310 H768 L790 352 H490 Z" fill="#e0483e"/>
+    <path d="M620 186 H640 A46 46 0 0 1 640 278 H620 Z" fill="none" stroke="#e0483e" stroke-width="18" stroke-linejoin="round"/>
   </g>
 </svg>
