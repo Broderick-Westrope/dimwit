@@ -6,7 +6,7 @@ It follows your focus first, so moving between windows with AltTab, Cmd-Tab, Cmd
 
 ## Why
 
-I keep Slack and Linear open on my second screen so I can check them whenever I like, but a lit screen full of unread badges in the corner of my eye is a constant pull away from whatever I'm actually working on. Dimming that screen to 85% black keeps it quiet, and parking the mouse on it is enough to light it back up for a quick scan of the inboxes.
+I keep things like Slack and Linear inboxes open on my second screen so I can check them whenever I like, but a lit screen full of unread badges in the corner of my eye is a constant pull away from whatever I'm actually working on. I have a hunch this is why I feel more productive when working on my laptop only, but there's no denying that a widescreen has enjoyable moments. Dimming the second screen (laptop) to 85% black keeps it quiet, and parking the mouse on it is enough to light it back up for quick actions.
 
 That's also why the main screen stays lit while the mouse is away: a scan only lasts a few seconds, and my main screen is mostly static stuff that isn't going to distract me in the meantime. Existing apps either dim windows rather than screens, change monitor brightness by hand, or bring a whole scripting runtime along for one job, so I wrote something small that does just this and costs close to nothing to leave running.
 
@@ -22,13 +22,13 @@ Then tick **Launch at login** in the menu bar item (the half-filled circle).
 
 ## Use
 
-| Control | What it does |
-|---|---|
-| `⌃⌥⌘D` | Turn dimming on or off from anywhere |
-| Menu → Follow mouse | Turn off to make focus the only signal |
+| Control                           | What it does                                                                      |
+| --------------------------------- | --------------------------------------------------------------------------------- |
+| `⌃⌥⌘D`                            | Turn dimming on or off from anywhere                                              |
+| Menu → Follow mouse               | Turn off to make focus the only signal                                            |
 | Menu → Mouse screen lights up too | Hovering another screen lights it alongside the focused window's screen (default) |
-| Menu → Mouse screen takes over | Hovering another screen lights it and dims the focused window's screen |
-| Menu → Dim level | 30%, 50%, 70% or 85% black (default 85%) |
+| Menu → Mouse screen takes over    | Hovering another screen lights it and dims the focused window's screen            |
+| Menu → Dim level                  | 30%, 50%, 70% or 85% black (default 85%)                                          |
 
 Settings persist in `defaults read dev.helse.dimwit` (or the bare binary's domain when run with `make run`).
 
