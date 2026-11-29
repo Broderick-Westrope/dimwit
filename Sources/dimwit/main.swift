@@ -19,8 +19,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     }
 
     func refreshIcon() {
-        let symbol = dimmer.enabled ? "circle.lefthalf.filled" : "circle"
-        item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "dimwit")
+        item.button?.image = menuBarIcon(dimming: dimmer.enabled)
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {

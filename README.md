@@ -16,7 +16,7 @@ That's also why the main screen stays lit while the mouse is away: a scan only l
 make install   # builds dimwit.app, copies it to ~/Applications and launches it
 ```
 
-Then tick **Launch at login** in the menu bar item (the half-filled circle).
+Then tick **Launch at login** in the menu bar item (a dunce hat, with rays while dimming is on).
 
 `make run` runs the bare binary from the terminal instead, which is handy while hacking on it. Launch at login only works from the `.app`.
 
