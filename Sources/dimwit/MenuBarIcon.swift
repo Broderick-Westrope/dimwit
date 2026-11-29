@@ -3,8 +3,8 @@ import AppKit
 func menuBarIcon(dimming: Bool) -> NSImage {
     let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
         NSColor.black.set()
-        drawHat(filled: dimming)
-        if dimming { drawRays() }
+        drawScreen(halfDimmed: dimming)
+        drawHat()
         return true
     }
     image.isTemplate = true
@@ -12,46 +12,45 @@ func menuBarIcon(dimming: Bool) -> NSImage {
     return image
 }
 
-private func drawHat(filled: Bool) {
+private func drawScreen(halfDimmed: Bool) {
+    let screen = NSBezierPath(roundedRect: NSRect(x: 1.2, y: 1.6, width: 15.6, height: 10), xRadius: 1.8, yRadius: 1.8)
+    screen.lineWidth = 1.5
+    screen.stroke()
+
+    guard halfDimmed else { return }
+    NSGraphicsContext.saveGraphicsState()
+    NSBezierPath(rect: NSRect(x: 9, y: 0, width: 9, height: 18)).addClip()
+    screen.fill()
+    NSGraphicsContext.restoreGraphicsState()
+}
+
+private func drawHat() {
+    let base = NSPoint(x: 12.6, y: 11.6)
+
     NSGraphicsContext.saveGraphicsState()
     defer { NSGraphicsContext.restoreGraphicsState() }
 
     let tilt = NSAffineTransform()
-    tilt.translateX(by: 9, yBy: 5.6)
-    tilt.rotate(byDegrees: -14)
-    tilt.translateX(by: -9, yBy: -5.6)
+    tilt.translateX(by: base.x, yBy: base.y)
+    tilt.rotate(byDegrees: -20)
+    tilt.translateX(by: -base.x, yBy: -base.y)
     tilt.concat()
 
     let cone = NSBezierPath()
-    cone.move(to: NSPoint(x: 9, y: 13.6))
-    cone.line(to: NSPoint(x: 11.9, y: 6.4))
-    cone.line(to: NSPoint(x: 6.1, y: 6.4))
+    cone.move(to: NSPoint(x: base.x, y: base.y + 5.4))
+    cone.line(to: NSPoint(x: base.x + 2.3, y: base.y + 0.4))
+    cone.line(to: NSPoint(x: base.x - 2.3, y: base.y + 0.4))
     cone.close()
-    cone.lineWidth = 1.2
     cone.lineJoinStyle = .round
-    if filled { cone.fill() }
-    cone.stroke()
 
-    NSBezierPath(roundedRect: NSRect(x: 4.9, y: 4.6, width: 8.2, height: 1.6), xRadius: 0.8, yRadius: 0.8).fill()
-
-    guard filled else { return }
+    NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current?.compositingOperation = .clear
-    let band = NSBezierPath()
-    band.move(to: NSPoint(x: 6.9, y: 8.3))
-    band.line(to: NSPoint(x: 11.1, y: 8.3))
-    band.lineWidth = 0.9
-    band.stroke()
-}
+    cone.lineWidth = 2.6
+    cone.fill()
+    cone.stroke()
+    NSGraphicsContext.restoreGraphicsState()
 
-private func drawRays() {
-    let center = NSPoint(x: 9, y: 8.6)
-    for index in 0..<8 {
-        let angle = CGFloat(index) * .pi / 4 + .pi / 2
-        let ray = NSBezierPath()
-        ray.move(to: NSPoint(x: center.x + cos(angle) * 6.6, y: center.y + sin(angle) * 6.6))
-        ray.line(to: NSPoint(x: center.x + cos(angle) * 8.4, y: center.y + sin(angle) * 8.4))
-        ray.lineWidth = 1.2
-        ray.lineCapStyle = .round
-        ray.stroke()
-    }
+    cone.lineWidth = 0.8
+    cone.fill()
+    cone.stroke()
 }

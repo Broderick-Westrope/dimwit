@@ -20,16 +20,16 @@ That's also why the main screen stays lit while the mouse is away: a scan only l
 make install   # builds dimwit.app, copies it to ~/Applications and launches it
 ```
 
-Then tick **Launch at login** in the menu bar item (a dunce hat, with rays while dimming is on).
+Then tick **Launch at login** in the menu bar item (a little screen wearing a dunce hat).
 
 `make run` runs the bare binary from the terminal instead, which is handy while hacking on it. Launch at login only works from the `.app`.
 
 ## Use
 
-The menu bar hat wears its rays while dimming is on and goes plain when it's off.
+The menu bar screen is half dark while dimming is on and empty when it's off.
 
 <p align="center">
-  <img src="docs/menubar.png" width="576" alt="Menu bar icon on light and dark menu bars: a dunce hat with rays when on, a plain outline when off">
+  <img src="docs/menubar.png" width="576" alt="Menu bar icon on light and dark menu bars: a screen wearing a dunce hat, half filled when on and empty when off">
 </p>
 
 | Control                           | What it does                                                                      |
