@@ -38,7 +38,7 @@ The menu bar screen is half dark while dimming is on and empty when it's off.
 | Menu → Follow mouse               | Turn off to make focus the only signal                                            |
 | Menu → Mouse screen lights up too | Hovering another screen lights it alongside the focused window's screen (default) |
 | Menu → Mouse screen takes over    | Hovering another screen lights it and dims the focused window's screen            |
-| Menu → Dim level                  | 30%, 50%, 70% or 85% black (default 85%)                                          |
+| Menu → Dim level                  | 30%, 50%, 70%, 85% or 100% black (default 85%)                                   |
 
 Settings persist in `defaults read dev.helse.dimwit` (or the bare binary's domain when run with `make run`).
 

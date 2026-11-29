@@ -5,7 +5,7 @@ import ServiceManagement
 final class StatusMenu: NSObject, NSMenuDelegate {
     private let dimmer: Dimmer
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-    private let levels: [Double] = [0.3, 0.5, 0.7, 0.85]
+    private let levels: [Double] = [0.3, 0.5, 0.7, 0.85, 1.0]
 
     init(dimmer: Dimmer) {
         self.dimmer = dimmer
