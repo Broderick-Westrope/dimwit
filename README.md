@@ -1,0 +1,41 @@
+# dimwit
+
+A tiny macOS menu bar app that dims every screen you aren't using.
+
+It follows your focus first, so moving between windows with AltTab, Cmd-Tab, Cmd-` or window-manager hotkeys lights up whichever screen the focused window is on. It follows the mouse too: move the pointer onto another screen and that screen lights up alongside the focused one. The menu can instead make the mouse's screen take over, dimming the focused one.
+
+## Why
+
+I keep Slack and Linear open on my second screen so I can check them whenever I like, but a lit screen full of unread badges in the corner of my eye is a constant pull away from whatever I'm actually working on. Dimming that screen to 85% black keeps it quiet, and parking the mouse on it is enough to light it back up for a quick scan of the inboxes.
+
+That's also why the main screen stays lit while the mouse is away: a scan only lasts a few seconds, and my main screen is mostly static stuff that isn't going to distract me in the meantime. Existing apps either dim windows rather than screens, change monitor brightness by hand, or bring a whole scripting runtime along for one job, so I wrote something small that does just this and costs close to nothing to leave running.
+
+## Install
+
+```sh
+make install   # builds dimwit.app, copies it to ~/Applications and launches it
+```
+
+Then tick **Launch at login** in the menu bar item (the half-filled circle).
+
+`make run` runs the bare binary from the terminal instead, which is handy while hacking on it. Launch at login only works from the `.app`.
+
+## Use
+
+| Control | What it does |
+|---|---|
+| `⌃⌥⌘D` | Turn dimming on or off from anywhere |
+| Menu → Follow mouse | Turn off to make focus the only signal |
+| Menu → Mouse screen lights up too | Hovering another screen lights it alongside the focused window's screen (default) |
+| Menu → Mouse screen takes over | Hovering another screen lights it and dims the focused window's screen |
+| Menu → Dim level | 30%, 50%, 70% or 85% black (default 85%) |
+
+Settings persist in `defaults read dev.helse.dimwit` (or the bare binary's domain when run with `make run`).
+
+## How it stays light
+
+- **No permissions.** The focused window comes from `CGWindowListCopyWindowInfo`: the frontmost app's topmost normal-layer window is its focused window, and window bounds don't need Accessibility or Screen Recording access. The hot key uses Carbon's `RegisterEventHotKey`, which doesn't need Accessibility either.
+- **One cheap poll.** Switching windows inside the same app (Cmd-`, most window hotkeys) sends no notification, so dimwit checks focus and the mouse four times a second with a timer tolerance that lets macOS batch the wakeups. App switches also trigger an immediate check. The poll stops while dimming is off.
+- **No drawing.** Each screen gets one borderless black window that ignores the mouse and sits above everything, including the menu bar and full-screen apps. Dimming is just that window's alpha, faded by the window server.
+
+With one screen connected it does nothing.
