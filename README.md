@@ -1,6 +1,10 @@
-# dimwit
+<p align="center">
+  <img src="docs/icon.png" width="160" alt="dimwit icon: a half-dimmed monitor wearing a dunce cap">
+</p>
 
-A tiny macOS menu bar app that dims every screen you aren't using.
+<h1 align="center">dimwit</h1>
+
+<p align="center">A tiny macOS menu bar app that dims every screen you aren't using.</p>
 
 It follows your focus first, so moving between windows with AltTab, Cmd-Tab, Cmd-` or window-manager hotkeys lights up whichever screen the focused window is on. It follows the mouse too: move the pointer onto another screen and that screen lights up alongside the focused one. The menu can instead make the mouse's screen take over, dimming the focused one.
 
@@ -21,6 +25,12 @@ Then tick **Launch at login** in the menu bar item (a dunce hat, with rays while
 `make run` runs the bare binary from the terminal instead, which is handy while hacking on it. Launch at login only works from the `.app`.
 
 ## Use
+
+The menu bar hat wears its rays while dimming is on and goes plain when it's off.
+
+<p align="center">
+  <img src="docs/menubar.png" width="576" alt="Menu bar icon on light and dark menu bars: a dunce hat with rays when on, a plain outline when off">
+</p>
 
 | Control                           | What it does                                                                      |
 | --------------------------------- | --------------------------------------------------------------------------------- |
