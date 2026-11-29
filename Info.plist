@@ -10,6 +10,10 @@
     <string>dev.helse.dimwit</string>
     <key>CFBundleExecutable</key>
     <string>dimwit</string>
+    <key>CFBundleIconName</key>
+    <string>AppIcon</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
