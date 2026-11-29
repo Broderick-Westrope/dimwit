@@ -34,7 +34,7 @@ The menu bar screen is half dark while dimming is on and empty when it's off.
 
 | Control                           | What it does                                                                      |
 | --------------------------------- | --------------------------------------------------------------------------------- |
-| `⌃⌥⌘D`                            | Turn dimming on or off from anywhere                                              |
+| Menu → Dim inactive screens       | Turn dimming on or off (or use a hotkey, below)                                   |
 | Menu → Follow mouse               | Turn off to make focus the only signal                                            |
 | Menu → Mouse screen lights up too | Hovering another screen lights it alongside the focused window's screen (default) |
 | Menu → Mouse screen takes over    | Hovering another screen lights it and dims the focused window's screen            |
@@ -42,9 +42,15 @@ The menu bar screen is half dark while dimming is on and empty when it's off.
 
 Settings persist in `defaults read dev.helse.dimwit` (or the bare binary's domain when run with `make run`).
 
+### Hotkey with Raycast
+
+dimwit has no built-in shortcut; it answers `dimwit://toggle`, `dimwit://on` and `dimwit://off` links instead, so any launcher can bind a key to them. For Raycast, add this repo's `raycast/` folder as a script directory (Settings → Extensions → **+** → Add Script Directory), then give **Toggle dimwit** a hotkey.
+
+The script opens the link with `open -g`, which leaves your focus where it is. A plain `open` (or a Raycast quicklink) brings dimwit to the front and takes focus away from the window you were working in.
+
 ## How it stays light
 
-- **No permissions.** The focused window comes from `CGWindowListCopyWindowInfo`: the frontmost app's topmost normal-layer window is its focused window, and window bounds don't need Accessibility or Screen Recording access. The hot key uses Carbon's `RegisterEventHotKey`, which doesn't need Accessibility either.
+- **No permissions.** The focused window comes from `CGWindowListCopyWindowInfo`: the frontmost app's topmost normal-layer window is its focused window, and window bounds don't need Accessibility or Screen Recording access.
 - **One cheap poll.** Switching windows inside the same app (Cmd-`, most window hotkeys) sends no notification, so dimwit checks focus and the mouse four times a second with a timer tolerance that lets macOS batch the wakeups. App switches also trigger an immediate check. The poll stops while dimming is off.
 - **No drawing.** Each screen gets one borderless black window that ignores the mouse and sits above everything, including the menu bar and full-screen apps. Dimming is just that window's alpha, faded by the window server.
 

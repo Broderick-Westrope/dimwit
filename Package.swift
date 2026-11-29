@@ -7,8 +7,7 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "dimwit",
-            path: "Sources/dimwit",
-            linkerSettings: [.linkedFramework("Carbon")]
+            path: "Sources/dimwit"
         )
     ]
 )

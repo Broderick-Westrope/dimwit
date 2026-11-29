@@ -1,5 +1,4 @@
 import AppKit
-import Carbon.HIToolbox
 import ServiceManagement
 
 @MainActor
@@ -16,6 +15,26 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         menu.delegate = self
         item.menu = menu
         refreshIcon()
+        NSAppleEventManager.shared().setEventHandler(
+            self, andSelector: #selector(handleURLEvent(_:withReplyEvent:)),
+            forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
+    }
+
+    @objc private func handleURLEvent(_ event: NSAppleEventDescriptor, withReplyEvent reply: NSAppleEventDescriptor) {
+        guard let link = event.paramDescriptor(forKeyword: keyDirectObject)?.stringValue,
+              let command = URL(string: link)?.host
+        else { return }
+        switch command {
+        case "toggle": setEnabled(!dimmer.enabled)
+        case "on": setEnabled(true)
+        case "off": setEnabled(false)
+        default: break
+        }
+    }
+
+    private func setEnabled(_ enabled: Bool) {
+        dimmer.enabled = enabled
+        refreshIcon()
     }
 
     func refreshIcon() {
@@ -25,9 +44,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        let toggle = add(to: menu, "Dim inactive screens", #selector(toggleEnabled), on: dimmer.enabled)
-        toggle.keyEquivalent = "d"
-        toggle.keyEquivalentModifierMask = [.control, .option, .command]
+        add(to: menu, "Dim inactive screens", #selector(toggleEnabled), on: dimmer.enabled)
         add(to: menu, "Follow mouse", #selector(toggleFollowMouse), on: dimmer.followMouse)
         for (title, shares) in [("Mouse screen lights up too", true), ("Mouse screen takes over", false)] {
             let entry = add(to: menu, title, #selector(pickMouseMode(_:)), on: dimmer.mouseSharesLight == shares)
@@ -60,9 +77,8 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         return entry
     }
 
-    @objc func toggleEnabled() {
-        dimmer.enabled.toggle()
-        refreshIcon()
+    @objc private func toggleEnabled() {
+        setEnabled(!dimmer.enabled)
     }
 
     @objc private func toggleFollowMouse() {
@@ -101,12 +117,9 @@ MainActor.assumeIsolated {
 
     let dimmer = Dimmer()
     let menu = StatusMenu(dimmer: dimmer)
-    let hotKey = HotKey(keyCode: kVK_ANSI_D, modifiers: controlKey | optionKey | cmdKey) {
-        menu.toggleEnabled()
-    }
 
     dimmer.start()
-    withExtendedLifetime((menu, hotKey)) {
+    withExtendedLifetime(menu) {
         app.run()
     }
 }

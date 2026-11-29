@@ -24,5 +24,16 @@
     <string>13.0</string>
     <key>LSUIElement</key>
     <true/>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>dev.helse.dimwit</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>dimwit</string>
+            </array>
+        </dict>
+    </array>
 </dict>
 </plist>
